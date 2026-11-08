@@ -13,5 +13,8 @@ import SwiftData
 @ModelActor
 public actor UsersStorageActor
 {
-    
+    public func inserOrUpdateUsers(_ users: Array<UserDto>)
+    {
+        
+    }
 }
