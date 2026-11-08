@@ -16,6 +16,11 @@ public typealias fBuildDataActorMain = @Sendable @MainActor () async -> UsersSto
 
 public final class DataActorFactory: Sendable
 {
+    public static let shared = DataActorFactory()
+    public init()
+    {
+    }  
+    
     public let sharedModelContainer: ModelContainer =
     {
         let schema = Schema([User.self])
