@@ -38,7 +38,7 @@ struct SdApiCallPocApp: App
     {
         WindowGroup
         {
-            ContentView()
+            UsersRootView()
         }
         .modelContainer(sharedModelContainer)
     }
