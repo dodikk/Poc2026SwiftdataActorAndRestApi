@@ -8,15 +8,15 @@
 import SwiftUI
 import SwiftData
 
-struct UsersListView: View
+public struct UsersListView: View
 {
     //
     // TODO: customize queries in init()
     //
     @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @Query private var items: [User]
     
-    var body: some View
+    public var body: some View
     {
         List
         {
