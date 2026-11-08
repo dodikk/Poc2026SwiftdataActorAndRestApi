@@ -8,12 +8,14 @@
 import Foundation
 import SwiftData
 
+public typealias TUserId = Int64
+
 @Model
-final class User
+public final class User
 {
     // https://jsonplaceholder.typicode.com/users
     
-    public var id: Int64 = 0
+    public var id: TUserId = 0
     public var name: String = ""
     public var userName: String = ""
     public var email: String = ""

@@ -36,7 +36,7 @@ public actor UsersApiClient
         let storageActor = await DataActorFactory.shared.getUsersDataActorBuilder()()
         
         // writes to SwiftData, @Query will be triggered automatically in SwiftUI
-        await storageActor?.inserOrUpdateUsers(dtoUserItems)
+        try await storageActor?.inserOrUpdateUsers(dtoUserItems)
     }
     
     public static func loadUsersCombine() throws
@@ -93,7 +93,7 @@ public actor UsersApiClient
                             // await DataActorFactory.shared.getUsersDataActorBuilder()()
                             
                             // writes to SwiftData, @Query will be triggered automatically in SwiftUI
-                            await storageActor.inserOrUpdateUsers(dtoUserItems)
+                            try? await storageActor.inserOrUpdateUsers(dtoUserItems)
                             
 //                            continuation.resume()
                         }
