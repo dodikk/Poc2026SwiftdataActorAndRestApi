@@ -40,7 +40,7 @@ public struct UsersListView: View
         {
             if (items.isEmpty)
             {
-                Text("No data available").font(.caption)
+                Text("No data available").font(.title)
             }
         }
 //        .task

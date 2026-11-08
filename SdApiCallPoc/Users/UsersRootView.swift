@@ -26,6 +26,16 @@ public struct UsersRootView: View
     }
     
     @ViewBuilder
+    private var loaderButtons: some View
+    {
+        HStack
+        {
+            buttonForAsync
+            buttonForCombine
+        }
+    }
+    
+    @ViewBuilder
     private var buttonForAsync: some View
     {
         Button(
@@ -46,21 +56,16 @@ public struct UsersRootView: View
             }
             , label:
             {
-                Text("Load Async").font(.title2)
+                Text("Load Async")
+                    .font(.title2)
+                    .frame(maxWidth: .infinity)
             }
         )
+        .buttonStyle(.borderedProminent)
+        .frame(maxWidth: .infinity)
+        .padding(.leading, 10)
     }
-    
-    @ViewBuilder
-    private var loaderButtons: some View
-    {
-        HStack
-        {
-            buttonForAsync
-            buttonForCombine
-        }
-    }
-    
+
     @ViewBuilder
     private var buttonForCombine: some View
     {
@@ -82,9 +87,14 @@ public struct UsersRootView: View
                 }
             , label:
             {
-                Text("Load Combine").font(.title2)
+                Text("Load Combine")
+                    .font(.title2)
+                    .frame(maxWidth: .infinity)
             }
         )
+        .buttonStyle(.borderedProminent)
+        .frame(maxWidth: .infinity)
+        .padding(.trailing, 10)
     }
 }
 
