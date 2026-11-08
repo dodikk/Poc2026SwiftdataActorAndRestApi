@@ -36,6 +36,13 @@ public struct UsersListView: View
                 }
             }
         }
+        .overlay
+        {
+            if (items.isEmpty)
+            {
+                Text("No data available").font(.caption)
+            }
+        }
         .task
         {
             do
