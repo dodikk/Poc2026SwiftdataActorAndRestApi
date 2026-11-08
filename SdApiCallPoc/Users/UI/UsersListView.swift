@@ -26,13 +26,13 @@ public struct UsersListView: View
 
                 NavigationLink
                 {
-                    Text(
-                        "Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                } label: {
-                    Text(
-                          item.timestamp
-                        , format: Date.FormatStyle(date: .numeric, time: .standard)
+                    UserDetailsView(
+                          userNameFull: item.name
+                        , email: item.email
                     )
+                } label:
+                {
+                    UserSummaryView(userNameFull: item.name)
                 }
             }
 //                .onDelete(perform: deleteItems)
@@ -81,7 +81,7 @@ public struct UsersListView: View
 {
     UsersListView()
         .modelContainer(
-              for: Item.self
+              for: User.self
             , inMemory: true
         )
 }

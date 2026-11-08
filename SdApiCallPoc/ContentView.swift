@@ -25,7 +25,7 @@ struct ContentView: View
 #Preview {
     ContentView()
         .modelContainer(
-              for: Item.self
+              for: User.self
             , inMemory: true
         )
 }
