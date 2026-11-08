@@ -43,17 +43,17 @@ public struct UsersListView: View
                 Text("No data available").font(.caption)
             }
         }
-        .task
-        {
-            do
-            {
-                try await UsersApiClient.loadUsersAsync()
-            }
-            catch
-            {
-                print("[error] [GET users] \(error)")
-            }
-        }
+//        .task
+//        {
+//            do
+//            {
+//                try await UsersApiClient.loadUsersAsync()
+//            }
+//            catch
+//            {
+//                print("[error] [GET users] \(error)")
+//            }
+//        }
     }
 }
 

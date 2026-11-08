@@ -8,17 +8,83 @@
 import SwiftUI
 import SwiftData
 
-struct UsersRootView: View
+public struct UsersRootView: View
 {
-    var body: some View
+    public var body: some View
     {
         NavigationSplitView
         {
-            UsersListView()
+            VStack
+            {
+                loaderButtons
+                UsersListView()
+            }
         } detail:
         {
             Text("Select an item")
         }
+    }
+    
+    @ViewBuilder
+    private var buttonForAsync: some View
+    {
+        Button(
+              role: .confirm
+            , action:
+            {
+                Task
+                {
+                    do
+                    {
+                        try await UsersApiClient.loadUsersAsync()
+                    }
+                    catch
+                    {
+                        print("[error] [GET users] \(error)")
+                    }
+                }
+            }
+            , label:
+            {
+                Text("Load Async").font(.title2)
+            }
+        )
+    }
+    
+    @ViewBuilder
+    private var loaderButtons: some View
+    {
+        HStack
+        {
+            buttonForAsync
+            buttonForCombine
+        }
+    }
+    
+    @ViewBuilder
+    private var buttonForCombine: some View
+    {
+        Button(
+              role: .confirm
+            , action:
+                {
+                    Task
+                    {
+                        do
+                        {
+                            try UsersApiClient.loadUsersCombine()
+                        }
+                        catch
+                        {
+                            print("[error] [GET users] \(error)")
+                        }
+                    }
+                }
+            , label:
+            {
+                Text("Load Combine").font(.title2)
+            }
+        )
     }
 }
 
