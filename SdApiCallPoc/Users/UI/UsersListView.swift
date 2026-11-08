@@ -37,6 +37,18 @@ public struct UsersListView: View
             }
 //                .onDelete(perform: deleteItems)
         }
+        .task
+        {
+            do
+            {
+                try await UsersApiClient.loadUsersAsync()
+            }
+            catch
+            {
+                print("[error] [GET users] \(error)")
+            }
+        }
+        
 //            .toolbar
 //            {
 //                ToolbarItem(placement: .navigationBarTrailing)
