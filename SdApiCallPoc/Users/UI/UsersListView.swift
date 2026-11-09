@@ -44,6 +44,10 @@ public struct UsersListView: View
                 }
             }
         }
+        .refreshable
+        {
+            await viewModel.loadUsersAsync()
+        }
         .overlay
         {
             if (viewModel.isEmpty)
@@ -51,6 +55,7 @@ public struct UsersListView: View
                 Text("No data available").font(.title)
             }
         }
+        
         .task
         {
             await viewModel.loadUsersAsync()  

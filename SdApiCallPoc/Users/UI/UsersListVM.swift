@@ -39,6 +39,7 @@ public final class UsersListVM: ContextReferencing
         self.items = persistedItems ?? []
     }
     
+    @MainActor
     public func loadUsersAsync() async -> Void
     {
         do
