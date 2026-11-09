@@ -50,14 +50,7 @@ public struct UsersListView: View
         }
         .task
         {
-            do
-            {
-                try await viewModel.loadUsersAsync()
-            }
-            catch
-            {
-                print("[error] [GET users] \(error)")
-            }
+            await viewModel.loadUsersAsync()  
         }
     }
 }

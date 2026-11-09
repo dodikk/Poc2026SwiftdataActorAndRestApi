@@ -15,11 +15,12 @@ public final class UsersListVM: ContextReferencing
     public private(set) var items: [User] = []
     private var modelContext: ModelContext?
     
-    
     public var isEmpty: Bool
     {
         items.isEmpty
     }
+    
+    public private(set) var loaderError: Error? = nil
     
     public init()
     {
@@ -37,9 +38,18 @@ public final class UsersListVM: ContextReferencing
         self.items = persistedItems ?? []
     }
     
-    public func loadUsersAsync() async throws -> Void
+    public func loadUsersAsync() async -> Void
     {
-        try await UsersApiClient.loadUsersAsync()
+        do
+        {
+            try await UsersApiClient.loadUsersAsync()
+            loaderError = nil
+        }
+        catch
+        {
+            print("[error] [GET users] \(error)")
+            loaderError = error
+        }
     }
     
     public func loadUsersCombine() throws
