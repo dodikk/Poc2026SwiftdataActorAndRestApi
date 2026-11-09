@@ -21,12 +21,14 @@ where VM: ContextReferencing
     @State var viewModel = VM()
     @Environment(\.modelContext) private var modelContext
 
-    var wrappedValue: VM
+    public var wrappedValue: VM
     {
         return viewModel
     }
 
-    func update()
+    // SwiftUI calls this function before rendering a view’s body
+    // to ensure the view has the most recent value.
+    public func update()
     {
         viewModel.update(with: modelContext)
     }
