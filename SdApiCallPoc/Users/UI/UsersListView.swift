@@ -10,17 +10,22 @@ import SwiftData
 
 public struct UsersListView: View
 {
-    //
-    // TODO: customize queries in init()
-    //
     @Environment(\.modelContext) private var modelContext
+    
+    // The ContentView still needs its @Query property
+    // since that is what causes a view refresh,
+    // which in turn runs the update() method of our property wrapper.
+    // https://matteomanferdini.com/swiftdata-mvvm/
+    //
     @Query private var items: [User]
+    
+    @SwiftDataViewModel private var viewModel: UsersListVM
     
     public var body: some View
     {
         List
         {
-            ForEach(items)
+            ForEach(viewModel.items)
             {
                 item in
 
@@ -38,22 +43,22 @@ public struct UsersListView: View
         }
         .overlay
         {
-            if (items.isEmpty)
+            if (viewModel.isEmpty)
             {
                 Text("No data available").font(.title)
             }
         }
-//        .task
-//        {
-//            do
-//            {
-//                try await UsersApiClient.loadUsersAsync()
-//            }
-//            catch
-//            {
-//                print("[error] [GET users] \(error)")
-//            }
-//        }
+        .task
+        {
+            do
+            {
+                try await viewModel.loadUsersAsync()
+            }
+            catch
+            {
+                print("[error] [GET users] \(error)")
+            }
+        }
     }
 }
 
