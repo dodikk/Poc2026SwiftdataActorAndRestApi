@@ -21,6 +21,7 @@ public final class UsersListVM: ContextReferencing
     }
     
     public private(set) var loaderError: Error? = nil
+    public var isShowingAlert: Bool = false
     
     public init()
     {
@@ -44,11 +45,13 @@ public final class UsersListVM: ContextReferencing
         {
             try await UsersApiClient.loadUsersAsync()
             loaderError = nil
+            isShowingAlert = false
         }
         catch
         {
             print("[error] [GET users] \(error)")
             loaderError = error
+            isShowingAlert = true
         }
     }
     
