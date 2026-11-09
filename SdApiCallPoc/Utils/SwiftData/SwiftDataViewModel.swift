@@ -32,4 +32,22 @@ where VM: ContextReferencing
     {
         viewModel.update(with: modelContext)
     }
+    
+    
+    public var projectedValue: Binding<VM>
+    {
+        //
+        // https://www.hackingwithswift.com/plus/intermediate-swiftui/creating-a-custom-property-wrapper-using-dynamicproperty
+        //
+        Binding(
+            get:
+            {
+                wrappedValue
+            }
+            , set:
+            {
+                viewModel = $0
+            }
+        )
+    }
 }
